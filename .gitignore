@@ -1,0 +1,10 @@
+output/
+.local/
+scene/moonmere_three/node_modules/
+__pycache__/
+*.blend
+*.blend1
+.env
+.env.*
+
+.DS_Store

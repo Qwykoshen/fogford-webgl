@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>雾谷渡口</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font: 14px/1.4 system-ui;
+      color: #fffce6;
+      background: #394937;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    footer {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      background: #15251dd6;
+      padding: 6px 10px;
+      border-radius: 30px;
+      transition: opacity 0.4s;
+    }
+    footer.hide:not(:hover):not(:focus-within) {
+      opacity: 0;
+      pointer-events: none;
+    }
+    footer[hidden] {
+      display: none;
+    }
+    .field-hud {
+      position: fixed;
+      pointer-events: none;
+      font:
+        500 clamp(13px, 1.8vh, 21px)/1.7 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+      color: #d0f6fd;
+      letter-spacing: 0.04em;
+      text-shadow:
+        0 1px 3px #061b26,
+        0 0 8px #06384c,
+        0 0 13px #07314f;
+    }
+    .field-hud kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.36em;
+      height: 1.41em;
+      border: 1px solid #b4edffde;
+      border-radius: 0.28em;
+      box-shadow: 0 0 5px #0b4063a0;
+      background: #10304c91;
+      font:
+        600 0.91em/1 "Segoe UI",
+        sans-serif;
+      margin-right: 0.22em;
+      letter-spacing: 0;
+      vertical-align: 0.055em;
+    }
+    .field-hud kbd.round {
+      border-radius: 50%;
+    }
+    #walk-cue {
+      top: 0;
+      left: 45.9%;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      transition: opacity 0.42s;
+    }
+    #key-guide {
+      top: 30%;
+      left: 6%;
+      line-height: 2.12;
+      font-size: clamp(13px, 1.7vh, 20px);
+    }
+    #key-guide b {
+      display: inline-block;
+      min-width: 6.5em;
+      font-weight: 600;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #walk-cue {
+        transition: none;
+      }
+    }
+    button {
+      font: inherit;
+      border: 0;
+      color: inherit;
+      padding: 7px 10px;
+      background: transparent;
+      border-radius: 18px;
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #fafada34;
+    }
+    span {
+      border-left: 1px solid #ffffdf55;
+      padding: 0 10px 0 16px;
+      opacity: 0.8;
+      font-size: 13px;
+    }
+    @media (max-width: 790px) {
+      span {
+        display: none;
+      }
+    }
+    output {
+      position: fixed;
+      inset: 45% 0 auto;
+      text-align: center;
+    }
+  </style>
+  <canvas aria-label="雾谷渡口，拖动环视，滚轮缩放"></canvas>
+  <output>正在绘制山谷…</output>
+  <footer hidden>
+    <button id="pause">暂停</button>
+    <button id="again">重播</button>
+    <button id="walk">自由行走</button>
+    <button id="audio">开声音</button>
+    <span>拖动环视 · 滚轮缩放 · WASD 行走 · R 重播</span>
+  </footer>
+  <script>
+    "use strict";
+    window.onerror = (msg) => {
+      document.querySelector("output").textContent = msg;
+    };
+    /* PLAYER */
+  </script>
+</html>
